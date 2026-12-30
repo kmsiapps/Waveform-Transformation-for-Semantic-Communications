@@ -1,0 +1,5 @@
+model_snr_db,equalizer,scope,scope_value,metric,contrast,mean_difference,ci95_lower,ci95_upper,p_value_two_sided,significant_95,images,channel_realization_blocks,paired_observations,bootstrap_unit,p_value_holm,significant_holm_0p05
+10,ZF,overall,all channels and SCS,psnr,DUP-UP,0.0057380578365537,-0.0017500055143833,0.0117088070099294,0.1469265367316342,False,24,23040,887,channel realization within fixed image/channel/SCS strata,0.1469265367316342,False
+10,ZF,overall,all channels and SCS,ssim,DUP-UP,7.639269034067164e-05,1.994569185716349e-07,0.0001459480040987,0.0509745127436281,True,24,23040,887,channel realization within fixed image/channel/SCS strata,0.1019490254872563,False
+10,MMSE,overall,all channels and SCS,psnr,DUP-UP,0.0243804900723078,0.0181978834381587,0.0307495315397081,0.000999500249875,True,24,23040,1067,channel realization within fixed image/channel/SCS strata,0.0209895052473763,True
+10,MMSE,overall,all channels and SCS,ssim,DUP-UP,4.408836419662534e-05,-1.62000265586419e-05,0.000103404459284,0.1589205397301349,False,24,23040,1067,channel realization within fixed image/channel/SCS strata,0.4767616191904048,False

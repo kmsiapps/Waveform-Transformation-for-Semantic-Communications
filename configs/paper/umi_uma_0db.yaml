@@ -1,0 +1,7 @@
+# 0 dB semantic encoder/decoder; the AWGN curve is sampled over -2.5--2.5 dB.
+output: results/studies/rebuttal/umi-uma-model-matched-15khz/current-model-0db
+image: kodak_images/rebuttal_fixed/0.png
+model_snr_db: 0
+channels: [UMi, UMa]
+trials: 2000
+device: cuda:3

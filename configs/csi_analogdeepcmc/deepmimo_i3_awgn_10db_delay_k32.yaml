@@ -1,0 +1,69 @@
+# AnalogDeepCMC on DeepMIMO with 256x32 delay-spatial CSI and k=32.
+dataset:
+  source: deepmimo
+  source_root: datasets/deepmimo
+  root: results/studies/magazine_new/csi_adjscc/data/deepmimo_i3_256x32
+  scenario: i3_2p4
+  transmitter_set_ids: [2, 3]
+  receiver_sizes: {0: 66671, 1: 52288}
+  splits:
+    train: 100000
+    val: 30000
+    test: 20000
+  seed: 20260824
+  generation_chunk_size: 512
+  max_paths: 25
+  num_subcarriers: 256
+  num_tx_antennas: 32
+  ofdm_bandwidth_hz: 2.0e7
+
+model:
+  architecture: analog_deepcmc
+  num_subcarriers: 256
+  num_tx_antennas: 32
+  feedback_symbols: 32
+  input_clip: 3.0
+  input_scaling: rms
+  hidden_channels: 256
+  residual_blocks: 2
+  csi_domain: delay_spatial
+
+training:
+  adaptive_snr: false
+  train_snr_db: 10.0
+  validation_snr_db: [10.0]
+  batch_size: 100
+  epochs: 500
+  learning_rate: 1.0e-3
+  lr_patience: 20
+  min_learning_rate: 1.0e-4
+  amp: true
+  num_workers: 0
+  seed: 20260824
+
+output:
+  root: results/studies/magazine_new/csi_analogdeepcmc/deepmimo_i3_awgn10_k32_delay_spatial_rms
+
+benchmark:
+  checkpoint: results/studies/magazine_new/csi_analogdeepcmc/deepmimo_i3_awgn10_k32_delay_spatial_rms/checkpoints/best.pt
+  output_root: results/studies/magazine_new/csi_analogdeepcmc/deepmimo_i3_awgn10_k32_delay_spatial_rms/benchmark
+  sample_count: 20
+  trials_per_sample: 8
+  snr_db: [-5.0, 0.0, 5.0, 10.0]
+  channels: [TDL-A, TDL-B, TDL-C, TDL-D, TDL-E, UMi, UMa, RMa]
+  waveforms: [raw, D, P, U, UP, DUP]
+  equalizer: ZF
+  scs_khz: 15
+  tdl_delay_spread_ns: 300.0
+  batch_size: 8
+  generation_batch_size: 128
+  generation_device: cpu
+  device: cuda
+  seed: 20260824
+  legacy_phy:
+    timing_lag_samples: 1234
+    trailing_samples: 1000
+    cfo_hz: 500.0
+    phase_noise_wiener_std_rad: 1.0e-3
+    fsn_alpha: 0.9
+    fsn_f0: 1.0

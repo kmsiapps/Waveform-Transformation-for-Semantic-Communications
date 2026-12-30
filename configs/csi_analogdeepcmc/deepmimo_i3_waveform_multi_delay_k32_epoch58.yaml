@@ -1,0 +1,42 @@
+# Multi-sample waveform benchmark for the frozen epoch-58 AnalogDeepCMC model.
+# Radio conditions and analysis settings match deepmimo_i3_waveform_multi.yaml.
+run_root: results/studies/magazine_new/csi_waveform_multi/20260902_ANALOGDEEPCMC_I3_DELAY_K32_AWGN10_E58_24CSI_8CH_3SCS_4GPU
+dataset_root: results/studies/magazine_new/csi_adjscc/data/deepmimo_i3_256x32
+dataset_split: val
+checkpoint: results/studies/magazine_new/csi_analogdeepcmc/snapshots/deepmimo_i3_awgn10_k32_delay_spatial_rms_epoch58_best.pt
+model_description: AnalogDeepCMC delay-spatial k=32, fixed 10-dB AWGN, epoch 58
+model_snr_db: 10
+sample_count: 24
+channels: [TDL-A, TDL-B, TDL-C, TDL-D, TDL-E, UMi, UMa, RMa]
+waveforms: [raw, D, P, U, UP, DUP, DFT-S-OFDM]
+scs_khz: [15, 30, 60]
+tdl_delay_spread_ns: 300
+trials_per_sample_channel_scs: 40
+awgn_trials_per_sample: 100
+snr_db:
+  10:
+    ZF: [14.0, 34.0]
+    MMSE: [10.0, 30.0]
+target_esnr_db:
+  10: [9.5, 10.5]
+curve_esnr_db:
+  10: [7.0, 13.0]
+plot_esnr_db:
+  10:
+    ZF: [9.0, 11.0]
+    MMSE: [9.0, 11.0]
+curve_minimum_effective_samples: 80
+bootstrap_repetitions: 2000
+batch_size: 32
+parallel_workers: 8
+seed: 20260902
+device: cuda:0
+channel_generation_device: cuda:0
+channel_generation_batch_size: 512
+legacy_phy:
+  timing_lag_samples: 1234
+  trailing_samples: 1000
+  cfo_hz: 500.0
+  phase_noise_wiener_std_rad: 0.001
+  fsn_alpha: 0.9
+  fsn_f0: 1.0

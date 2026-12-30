@@ -1,0 +1,53 @@
+run_root: results/studies/jsac_multi_image/20260822_TR38901_8CH_3SCS_3SNR_24IMG_4GPU
+kodak_dir: kodak_images
+model_snr_db: [0, 10, 20]
+channels: [TDL-A, TDL-B, TDL-C, TDL-D, TDL-E, UMi, UMa, RMa]
+waveforms: [raw, D, P, U, UP, DUP, DFT-S-OFDM]
+scs_khz: [15, 30, 60]
+tdl_delay_spread_ns: 300
+trials_per_image_channel_scs: 40
+awgn_trials_per_image: 100
+snr_db:
+  0:
+    ZF: [4.0, 24.0]
+    MMSE: [-10.0, 0.0]
+  10:
+    ZF: [14.0, 34.0]
+    MMSE: [10.0, 30.0]
+  20:
+    ZF: [24.0, 44.0]
+    MMSE: [20.0, 40.0]
+target_esnr_db:
+  0: [-0.5, 0.5]
+  10: [9.5, 10.5]
+  20: [19.5, 20.5]
+curve_esnr_db:
+  0: [-3.0, 3.0]
+  10: [7.0, 13.0]
+  20: [17.0, 23.0]
+plot_esnr_db:
+  0:
+    ZF: [-1.0, 1.0]
+    MMSE: [-0.5, 1.0]
+  10:
+    ZF: [9.0, 11.0]
+    MMSE: [9.0, 11.0]
+  20:
+    ZF: [19.0, 21.0]
+    MMSE: [19.0, 21.0]
+local_linear_bandwidth_db: 0.75
+curve_minimum_effective_samples: 80
+bootstrap_repetitions: 2000
+batch_size: 32
+parallel_workers: 8
+seed: 20260822
+device: cuda:0
+channel_generation_device: cuda:0
+channel_generation_batch_size: 512
+legacy_phy:
+  timing_lag_samples: 1234
+  trailing_samples: 1000
+  cfo_hz: 500.0
+  phase_noise_wiener_std_rad: 0.001
+  fsn_alpha: 0.9
+  fsn_f0: 1.0

@@ -1,0 +1,4 @@
+source,selected_samples,component_count,sample_length,excess_kurtosis
+cifar|cifar,128,131072,512,0.8257902357832339
+imgnt|imgnt,128,524288,16384,6.286814793737953
+imgnt|kodak,128,524288,16384,3.443791936107245

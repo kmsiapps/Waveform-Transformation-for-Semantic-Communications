@@ -1,0 +1,8 @@
+# 10 dB semantic encoder/decoder; paper defaults supply ZF, 2x2 MIMO,
+# raw/D/P/U/UP/DUP, 15 kHz SCS, AWGN, and the 16.5--27.5 dB channel sweep.
+output: results/studies/rebuttal/umi-uma-model-matched-15khz/current-model-10db
+image: kodak_images/rebuttal_fixed/0.png
+model_snr_db: 10
+channels: [UMi, UMa]
+trials: 2000
+device: cuda:2

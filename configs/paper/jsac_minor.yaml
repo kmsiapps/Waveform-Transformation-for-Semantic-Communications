@@ -1,0 +1,118 @@
+awgn_trials_per_image: 100
+batch_size: 32
+bootstrap_repetitions: 2000
+channel_generation_batch_size: 512
+channel_generation_device: cuda:0
+channels:
+- TDL-A
+- TDL-B
+- TDL-C
+- TDL-D
+- TDL-E
+- UMi
+- UMa
+- RMa
+curve_esnr_db:
+  '0':
+  - -3.0
+  - 3.0
+  '10':
+  - 7.0
+  - 13.0
+  '20':
+  - 17.0
+  - 23.0
+curve_minimum_effective_samples: 80
+device: cuda:0
+equalizers:
+- ZF
+- MMSE
+kodak_dir: kodak_images
+legacy_phy:
+  cfo_hz: 500.0
+  fsn_alpha: 0.9
+  fsn_f0: 1.0
+  phase_noise_wiener_std_rad: 0.001
+  timing_lag_samples: 1234
+  trailing_samples: 1000
+local_linear_bandwidth_db: 0.75
+model_snr_db:
+- 0
+- 10
+- 20
+parallel_workers: 8
+plot_esnr_db:
+  '0':
+    MMSE:
+    - -0.5
+    - 1.0
+    ZF:
+    - -1.0
+    - 1.0
+  '10':
+    MMSE:
+    - 9.0
+    - 11.0
+    ZF:
+    - 9.0
+    - 11.0
+  '20':
+    MMSE:
+    - 19.0
+    - 21.0
+    ZF:
+    - 19.0
+    - 21.0
+run_root: results/studies/jsac_minor
+scs_khz:
+- 15
+- 30
+- 60
+seed: 20260822
+snr_db:
+  '0':
+    MMSE:
+    - 0.0
+    - 16.0
+    ZF:
+    - 4.0
+    - 24.0
+  '10':
+    MMSE:
+    - 10.0
+    - 30.0
+    ZF:
+    - 14.0
+    - 34.0
+  '20':
+    MMSE:
+    - 20.0
+    - 40.0
+    ZF:
+    - 24.0
+    - 44.0
+target_esnr_db:
+  '0':
+  - -0.5
+  - 0.5
+  '10':
+  - 9.5
+  - 10.5
+  '20':
+  - 19.5
+  - 20.5
+tdl_delay_spread_ns: 300.0
+trials_per_image_channel_scs: 40
+waveforms:
+- raw
+- D
+- P
+- U
+- UP
+- DUP
+- DFT-S-OFDM
+
+cfo_refinement: true
+
+hessian_profile_run: paper_data/jsac/decoder_profiles
+mmse_diagonal_gain_correction: true

@@ -1,0 +1,7 @@
+domain,waveform,standardization,point_count,kolmogorov_distance,skewness,excess_kurtosis
+decoder_input_error,OFDM,per-realization mean/std followed by pooled metric,1048576,0.0955169160,-1.3375717693,264.6746137950
+decoder_input_error,DFT-S-OFDM,per-realization mean/std followed by pooled metric,1048576,0.0272715974,0.0101713541,3.6130110508
+decoder_input_error,DUP,per-realization mean/std followed by pooled metric,1048576,0.0010874985,0.0011338624,-0.0143906847
+time_domain_signal,OFDM,pooled mean/std followed by pooled metric as plotted,524288,0.0124618543,-0.0074393848,0.6852703454
+time_domain_signal,DFT-S-OFDM,pooled mean/std followed by pooled metric as plotted,524288,0.0414752528,-0.0388840905,2.9266041668
+time_domain_signal,DUP,pooled mean/std followed by pooled metric as plotted,524288,0.0007692940,0.0012064736,0.0176202517

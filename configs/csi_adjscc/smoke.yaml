@@ -1,0 +1,49 @@
+dataset:
+  root: results/studies/magazine_new/csi_adjscc/data/smoke
+  environments: [TDL-A, TDL-B, TDL-C, TDL-D, TDL-E, UMi, UMa, RMa]
+  splits: {train: 32, val: 16, test: 16}
+  seed: 20260824
+  generation_batch_size: 4
+  generation_device: cpu
+  num_subcarriers: 256
+  num_tx_antennas: 32
+  subcarrier_spacing_hz: 15000.0
+  carrier_frequency_hz: 2.2e9
+  delay_spread_s: 3.0e-7
+model:
+  num_subcarriers: 256
+  num_tx_antennas: 32
+  transformed_subcarriers: 32
+  feedback_symbols: 16
+  input_clip: 3.0
+  refine_blocks: 5
+training:
+  adaptive_snr: true
+  train_snr_db: [-10.0, 10.0]
+  validation_snr_db: [0.0]
+  batch_size: 4
+  epochs: 1
+  learning_rate: 1.0e-3
+  lr_patience: 20
+  min_learning_rate: 1.0e-4
+  amp: false
+  num_workers: 0
+  seed: 20260824
+output:
+  root: results/studies/magazine_new/csi_adjscc/smoke
+benchmark:
+  checkpoint: results/studies/magazine_new/csi_adjscc/smoke/checkpoints/best.pt
+  output_root: results/studies/magazine_new/csi_adjscc/smoke_benchmark
+  sample_count: 1
+  trials_per_sample: 1
+  snr_db: [0.0]
+  channels: [TDL-A]
+  waveforms: [raw, DUP]
+  equalizer: ZF
+  scs_khz: 15
+  tdl_delay_spread_ns: 300.0
+  batch_size: 1
+  generation_batch_size: 1
+  generation_device: cpu
+  device: cuda
+  seed: 20260824
